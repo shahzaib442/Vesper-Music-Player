@@ -1,6 +1,39 @@
-# Building an Android APK — Vesper Music Player
+# Building & Rebuilding an Android APK — Vesper Music Player
 
 This project uses **Expo SDK 58** with native modules (`expo-audio`, `expo-media-library`, `expo-document-picker`, `expo-haptics`). You can build a standalone installable `.apk` either in the cloud with **EAS Build** (no Android Studio required) or **locally with Gradle**.
+
+---
+
+## Rebuilding from a Clean Folder (After Removing `node_modules` & `android`)
+
+If `node_modules/`, `android/`, and `.expo/` have been removed to save disk space, restore everything with:
+
+```bash
+# 1. Install JavaScript dependencies
+npm install
+
+# 2. (Optional) Verify TypeScript compiles cleanly
+npx tsc --noEmit
+
+# 3. Regenerate the native android/ project (also applies app.json icons & permissions)
+npx expo prebuild --platform android --clean
+
+# 4. Build the Release APK
+cd android
+./gradlew assembleRelease
+```
+
+Your rebuilt APK will be at:
+
+```text
+android/app/build/outputs/apk/release/app-release.apk
+```
+
+To install directly on a USB-connected Android phone:
+
+```bash
+adb install app/build/outputs/apk/release/app-release.apk
+```
 
 ---
 
